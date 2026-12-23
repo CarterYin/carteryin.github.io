@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 自定义 1 · 页签标题、搜索摘要与主色 -->
+  <title>CarterYin · 个人主页</title>
+  <meta name="description" content="CarterYin 的个人主页，分享 LaTeX 与 Typst 排版模板、开发环境配置脚本和 Ubuntu 双系统笔记。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='none' stroke='%232D50F7' stroke-width='5.5' d='M20 1v38M1 20h38M3.55 10l32.9 20m0-20L3.55 30M10 3.55l20 32.9m0-32.9L10 36.45'/%3E%3C/svg%3E">
+  <script>
+    // 即使浏览器不允许保存偏好，页面也可以正常使用。
+    const root = document.documentElement;
+    root.classList.add('js');
+    try {
+      if (localStorage.getItem('cy-theme') === 'dark') root.dataset.theme = 'dark';
+      if (localStorage.getItem('cy-lang') === 'en') root.lang = 'en';
+    } catch {}
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fcfcfb;
+      --surface: #fff;
+      --fg: #151619;
+      --body: #51565f;
+      --muted: #636b78;
+      --border: #dfe2e6;
+      --dot: #d6dbe6;
+      --blue: #2b51f6;
+      --mesh: #193fff;
+      --chip: #f4f5f7;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #101217;
+      --surface: #15181f;
+      --fg: #f5f6fa;
+      --body: #bfc5d2;
+      --muted: #a5adbd;
+      --border: #30343f;
+      --dot: #313745;
+      --blue: #89a4ff;
+      --mesh: #819dff;
+      --chip: #222731;
+    }
+    * { box-sizing: border-box; }
+    body, h1, h2, h3, p, figure { margin: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 32px; }
+    body {
+      font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      line-height: 1.5;
+    }
+    ::selection { background: #cfdaff; color: #10133a; }
+    a, button { color: inherit; text-decoration: none; touch-action: manipulation; }
+    button {
+      cursor: pointer; padding: 0; background: none; font: inherit;
+      border: none; display: inline-flex; align-items: center; justify-content: center;
+    }
+    button, a { transition: color .18s, background-color .18s, border-color .18s, transform .18s, box-shadow .18s; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
+    svg { display: block; width: 1em; height: 1em; flex: none; }
+    .line { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .gh { width: 22px; height: 22px; fill: currentColor; }
+    .up { transform: rotate(-90deg); }
+    .down { transform: rotate(90deg); }
+    .back { transform: rotate(180deg); }
+    .wrap { width: min(84%, 1140px); margin-inline: auto; }
+    .skip { position: fixed; top: -100px; left: 10px; background: var(--surface); padding: 12px; z-index: 5; }
+    .skip:focus { top: 12px; }
+
+    /* 导航 */
+    header { border-bottom: 1px solid var(--border); }
+    .bar { height: 84px; display: flex; align-items: center; }
+    .brand, nav, .tools, .button, .actions, .more, footer a, .email, .email a {
+      display: flex; align-items: center;
+    }
+    .brand { gap: 10px; font-size: 23px; letter-spacing: -.025em; font-kerning: none; font-weight: 700; }
+    .brand svg { color: var(--blue); width: 35px; height: 35px; transition: transform .4s; }
+    nav { margin-left: auto; gap: 40px; }
+    nav a { position: relative; font-size: 15px; font-weight: 500; padding-block: 10px; color: var(--body); }
+    nav [aria-current] { color: var(--blue); font-weight: 600; }
+    nav [aria-current]::after {
+      content: ""; position: absolute; bottom: 0; height: 2px; width: 18px; border-radius: 2px;
+      left: 50%; margin-left: -9px; background: currentColor;
+    }
+    .tools { margin-left: 46px; gap: 14px; }
+    .tools button { min-height: 42px; }
+    #language { gap: 7px; font-size: 14px; font-weight: 500; }
+    #language svg { width: 18px; height: 18px; }
+    .vline { height: 18px; width: 1px; background: var(--border); }
+    #theme { width: 38px; margin-inline: -5px -9px; }
+    #theme svg { width: 21px; height: 21px; }
+    .sun, [data-theme="dark"] .moon, html:not(.js) :is(.tools,.art,#copy-email) { display: none; }
+    [data-theme="dark"] .sun { display: block; }
+
+    /* 简介和图形 */
+    .hero { display: grid; grid-template-columns: 52% 48%; align-items: center; padding-block: clamp(52px,5vw,76px) clamp(48px,4.6vw,68px); }
+    .intro { padding-block: 25px; }
+    .hello { color: var(--blue); font-weight: 600; font-size: 19px; display: flex; align-items: center; gap: 13px; letter-spacing: .035em; }
+    .hello::before { content: ""; width: 32px; height: 2px; background: currentColor; }
+    h1 { font-size: clamp(64px, 8.1vw, 112px); font-weight: 700; line-height: 1.07; letter-spacing: -.028em; font-kerning: none; margin: 11px 0 23px -.045em; }
+    h1 span { color: var(--blue); }
+    .bio { color: var(--body); font-size: clamp(16px,1.36vw,18px); line-height: 1.86; padding-right: 24px; }
+    .bio span { display: block; }
+    :lang(en) .bio { max-width: 475px; line-height: 1.62; }
+    :lang(en) .bio span { display: inline; }
+    .actions { margin-top: 36px; gap: 15px; }
+    .button { min-height: 50px; border-radius: 9px; padding: 0 22px; font-size: 15px; gap: 10px; font-weight: 500; justify-content: center; }
+    .primary { background: var(--fg); color: var(--bg); }
+    .primary .out { width: 17px; height: 17px; }
+    .secondary { border: 1px solid var(--border); background: var(--surface); gap: 12px; }
+    .secondary .down { width: 18px; height: 18px; }
+    .art { width: 100%; }
+    .plot { position: relative; background: radial-gradient(circle,var(--dot) .85px,transparent 1.05px) center / 20px 20px; }
+    .plot i { position: absolute; width: 11px; height: 11px; color: var(--muted); opacity: .65; }
+    .plot i::before, .plot i::after { content:""; position:absolute; background:currentColor; }
+    .plot i::before { top: 5px; width: 11px; height: 1px; }
+    .plot i::after { left: 5px; width: 1px; height: 11px; }
+    .plot i:nth-child(1) { top: 0; left: 0; }
+    .plot i:nth-child(2) { top: 0; right: 0; }
+    .plot i:nth-child(3) { bottom: 0; left: 0; }
+    .plot i:nth-child(4) { bottom: 0; right: 0; }
+    canvas { display: block; width: 100%; height: auto; aspect-ratio: 18 / 13; cursor: grab; touch-action: pan-y; }
+    canvas:active { cursor: grabbing; }
+    .static-star { width: 60%; height: auto; aspect-ratio: 1; margin: auto; color: var(--blue); }
+    figcaption, .fig-label, .controls { display: flex; align-items: center; }
+    figcaption { justify-content: center; gap: 17px; margin-top: 14px; color: var(--muted); }
+    .fig-label { font: 11px var(--mono); letter-spacing: .085em; text-transform: uppercase; gap: 10px; }
+    #number { color: var(--blue); }
+    #model::before { content: "/"; margin-right: 10px; opacity: .48; }
+    .controls { gap: 6px; }
+    .controls button, #copy-email { width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); }
+    .controls svg { width: 15px; height: 15px; }
+
+    /* 项目和联系 */
+    #projects, #contact, footer { border-top: 1px solid var(--border); }
+    #projects { padding-block: 48px 68px; }
+    .section-head, .project-top, #contact, footer { display: flex; align-items: center; justify-content: space-between; }
+    .section-head { margin-bottom: 26px; }
+    h2 { font-weight: 650; font-size: 29px; letter-spacing: -.035em; line-height: 1.35; }
+    .more { font-size: 14px; font-weight: 500; gap: 6px; padding-block: 8px; }
+    .more svg { width: 16px; height: 16px; }
+    .projects { display: grid; grid-template-columns: repeat(3,1fr); gap: clamp(16px,1.65vw,24px); }
+    .project {
+      display: flex; flex-direction: column; padding: clamp(20px,2.05vw,28px);
+      border-radius: 16px; border: 1px solid var(--border); background: var(--surface);
+    }
+    .project-top { align-items: start; margin-bottom: 20px; }
+    .project-top .out { color: var(--muted); width: 21px; height: 21px; }
+    .art-icon { margin: -3px 0 0 -3px; width: 56px; height: 53px; stroke: var(--ink); stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.8; }
+    .paper { --ink: #2e50ee; --tone: #94aaff; --front: #e3eaff; }
+    .terminal { --ink: #7c48d9; --tone: #b699fa; --front: #f0e7ff; }
+    .windows { --ink: #007d6f; --tone: #7fdbc9; --front: #dafaf1; }
+    [data-theme="dark"] .art-icon { filter: brightness(1.12); }
+    h3 { font-size: 21px; letter-spacing: -.025em; font-weight: 620; line-height: 1.4; }
+    .project p, #contact p { margin-top: 10px; color: var(--body); line-height: 1.8; font-size: 15px; }
+    .project p { flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 24px; }
+    .tags span { background: var(--chip); padding: 5px 8px; color: var(--body); font: 12px/1.3 var(--mono); border-radius: 5px; }
+    #contact { gap: 22px; padding-block: 60px; }
+    .email { position: relative; gap: 13px; }
+    .email a { gap: 10px; font-size: clamp(16px,1.45vw,20px); letter-spacing: -.018em; font-weight: 500; }
+    #copy-email { border-radius: 7px; color: var(--body); }
+    #copy-email svg { width: 16px; height: 16px; }
+    #feedback { position: absolute; top: calc(100% + 6px); right: 0; font-size: 13px; color: var(--blue); }
+    footer { padding-block: 26px 34px; color: var(--muted); font-size: 14px; }
+    footer a { gap: 8px; padding-block: 6px; }
+    footer .gh, footer .line { width: 18px; height: 18px; }
+    @media (hover: hover) {
+      .brand:hover svg { transform: rotate(60deg); }
+      button:hover, nav a:hover, .more:hover, .email a:hover, footer a:hover, .project:hover .out, #copy-email:hover { color: var(--blue); }
+      .primary:hover { background: var(--blue); transform: translateY(-2px); }
+      .secondary:hover, .controls button:hover, #copy-email:hover { border-color: var(--blue); color: var(--blue); }
+      .project:hover { border-color: var(--blue); transform: translateY(-4px); box-shadow: 0 10px 24px #213b8e0a; }
+    }
+    @media (max-width: 1090px) {
+      .wrap { width: 89%; }
+      .hero { padding-block: 45px; }
+      .bio span { display: inline; }
+      .bio { max-width: 410px; text-wrap: balance; }
+      .actions { margin-top: 26px; }
+      .button { padding-inline: 17px; }
+      .tags { gap: 5px; }
+      .tags span { font-size: 11px; padding-inline: 6px; }
+    }
+    @media (max-width: 870px) {
+      .bar { height: 72px; }
+      nav { gap: 26px; }
+      .tools { margin-left: 28px; }
+      .intro { padding-block: 10px; }
+      .hello { font-size: 16px; }
+      .button { font-size: 14px; padding-inline: 14px; min-height: 46px; gap: 7px; }
+      .actions { gap: 10px; }
+      .project { padding: 18px; }
+      .project p { font-size: 14px; line-height: 1.7; }
+      .tags span { font-size: 10px; padding-inline: 4px; }
+      #contact { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 750px) {
+      .wrap { width: min(88%, 550px); }
+      nav { display: none; }
+      .tools { margin-left: auto; }
+      .brand { font-size: 20px; gap: 7px; }
+      .brand svg { width: 29px; height: 29px; }
+      .bar { height: 66px; }
+      .hero { grid-template-columns: 100%; gap: 40px; padding-block: 52px 32px; }
+      .intro { padding: 0; }
+      h1 { font-size: min(17vw, 91px); margin: 9px 0 17px -.04em; }
+      .bio { padding: 0; line-height: 1.8; max-width: 100%; }
+      .bio span { display: block; }
+      .actions { margin-top: 25px; gap: 12px; }
+      .button { padding-inline: 16px; font-size: 14px; }
+      .art { max-width: 410px; margin: auto; }
+      .plot { background-size: 16px 16px; }
+      figcaption { margin-top: 8px; }
+      .controls { gap: 9px; }
+      .controls button, #copy-email { width: 36px; height: 36px; }
+      #projects, #contact { padding-block: 36px 44px; }
+      .section-head { margin-bottom: 20px; }
+      .projects { grid-template-columns: 1fr; }
+      .project { padding: 22px; }
+      .project-top { margin-bottom: 14px; }
+      .tags { margin-top: 18px; }
+      .tags span { font-size: 11px; padding-inline: 7px; }
+      h2 { font-size: 24px; }
+      h3 { font-size: 20px; }
+      .more { font-size: 13px; }
+      .art-icon { width: 49px; height: 46px; }
+      .email { gap: 9px; }
+      footer { padding-block: 18px 24px; }
+    }
+    @media (max-width: 425px) {
+      .bio { font-size: 15px; }
+      .bio span { display: inline; }
+      .hello { font-size: 16px; }
+      .hello::before { width: 24px; }
+      .actions { gap: 10px; }
+      .button { padding-inline: 13px; }
+      :lang(en) .primary .out { display: none; }
+      :lang(en) h2 { font-size: 21px; }
+    }
+    @media (min-width: 751px) and (max-width: 805px) {
+      :lang(en) .primary .out { display: none; }
+    }
+    @media (max-width: 370px) {
+      .button { padding-inline: 10px; gap: 5px; font-size: 13px; }
+      .primary .out { display: none; }
+      .email a { font-size: 14px; gap: 6px; }
+      :lang(en) .section-head { align-items: start; flex-direction: column; gap: 4px; }
+      .fig-label { font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="star" viewBox="0 0 40 40">
+      <path stroke="currentColor" stroke-width="5.1" d="M20 1v38M1 20h38M3.55 10l32.9 20m0-20L3.55 30M10 3.55l20 32.9m0-32.9L10 36.45"/>
+    </symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5.5 18.5l13-13M5.5 5.5h13v13"/></symbol>
+    <symbol id="forward" viewBox="0 0 24 24"><path d="M3.5 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2.3" y="4.5" width="19.4" height="15" rx="2.6"/><path d="m3.2 6 8.8 7L21 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 4V3H5a2 2 0 0 0-2 2v10h1"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/>
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#main" data-en="Skip to content">跳到正文</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#star"/></svg>CarterYin</a>
+      <nav>
+        <a href="#top" aria-current="location" data-en="Home">首页</a>
+        <a href="#projects" data-en="Projects">项目</a>
+        <a href="#contact" data-en="Contact">联系</a>
+      </nav>
+      <div class="tools">
+        <button id="language" lang="en" aria-label="Switch to English">
+          <svg class="line" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>
+          <span>EN</span>
+        </button>
+        <span class="vline"></span>
+        <button id="theme" aria-label="切换到深色模式">
+          <svg class="line moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 14.2A9.3 9.3 0 0 1 9.8 3.1a9.2 9.2 0 1 0 11.1 11.1Z"/></svg>
+          <svg class="line sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.5v2.3M12 20.2v2.3M1.5 12h2.3M20.2 12h2.3M4.58 4.58l1.63 1.63M17.79 17.79l1.63 1.63M4.58 19.42l1.63-1.63M17.79 6.21l1.63-1.63"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <!-- 自定义 2 · 中文写在标签内，英文写在对应的 data-en 中 -->
+    <section class="hero" aria-labelledby="name">
+      <div class="intro">
+        <p class="hello" data-en="Hello, I’m">你好，我是</p>
+        <h1 id="name">CarterYin<span>.</span></h1>
+        <p class="bio">
+          <span data-en="I study AI, write scripts, and experiment with type.">我在学人工智能，喜欢写脚本，也爱折腾排版。</span>
+          <span data-en="These are the tools, templates, and notes I use most.">这里收录了我常用的工具、模板和学习笔记。</span>
+        </p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/CarterYin" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" class="gh"><use href="#github"/></svg>
+            <span data-en="GitHub Profile">GitHub 主页</span>
+            <svg class="line out" aria-hidden="true"><use href="#external"/></svg>
+          </a>
+          <a class="button secondary" href="#projects">
+            <span data-en="View projects">浏览项目</span>
+            <svg class="line down" aria-hidden="true"><use href="#forward"/></svg>
+          </a>
+        </div>
+      </div>
+      <figure class="art">
+        <div class="plot">
+          <i></i><i></i><i></i><i></i>
+          <canvas width="1440" height="1040" aria-hidden="true"></canvas>
+        </div>
+        <figcaption>
+          <span class="fig-label" aria-live="polite" lang="en"><span id="number">FIG. 01</span><span id="model">Trefoil Knot</span></span>
+          <span class="controls">
+            <button id="prev" aria-label="上一个图形"><svg class="line back" aria-hidden="true"><use href="#forward"/></svg></button>
+            <button id="next" aria-label="下一个图形"><svg class="line" aria-hidden="true"><use href="#forward"/></svg></button>
+          </span>
+        </figcaption>
+      </figure>
+      <noscript><svg class="static-star" aria-hidden="true"><use href="#star"/></svg></noscript>
+    </section>
+
+    <!-- 自定义 3 · 每个 <a class="project"> 对应一个项目，复制整个标签即可增加一个 -->
+    <section id="projects" aria-labelledby="selected">
+      <div class="section-head">
+        <h2 id="selected" data-en="Selected projects">精选项目</h2>
+        <a class="more" href="https://github.com/CarterYin?tab=repositories" target="_blank" rel="noopener noreferrer">
+          <span data-en="All repositories">全部仓库</span><svg class="line" aria-hidden="true"><use href="#external"/></svg>
+        </a>
+      </div>
+      <div class="projects">
+        <a class="project" href="https://github.com/CarterYin/latex_typst_quarkdown" target="_blank" rel="noopener noreferrer">
+          <div class="project-top">
+            <svg class="art-icon paper" viewBox="0 0 60 56" aria-hidden="true">
+              <path fill="var(--ink)" d="m3 35 25-13 28 13-25 14Z"/>
+              <path fill="var(--tone)" d="m3 27 25-13 28 13-25 14Z"/>
+              <path fill="var(--front)" d="M3 19 28 6l28 13-25 14Z"/>
+              <path d="m18 18 13-6m-9 9 15-7m-10 9 8-4"/>
+            </svg>
+            <svg class="line out" aria-hidden="true"><use href="#external"/></svg>
+          </div>
+          <h3 data-en="Typesetting kit">排版模板集</h3>
+          <p data-en="My LaTeX, Typst, and Quarkdown templates, with examples and links to reference guides.">我常用的 LaTeX、Typst 和 Quarkdown 模板，附排版示例和参考资料。</p>
+          <div class="tags" lang="en"><span>LaTeX</span><span>Typst</span><span>Quarkdown</span></div>
+        </a>
+        <a class="project" href="https://github.com/CarterYin/scripts" target="_blank" rel="noopener noreferrer">
+          <div class="project-top">
+            <svg class="art-icon terminal" viewBox="0 0 60 56" aria-hidden="true">
+              <path fill="var(--tone)" d="M5 15 13 9q1-1 4 0l36 6q2 .5 2 4v24l-7 5Z"/>
+              <path fill="var(--front)" d="M5 18q0-4 4-3l36 6q3 .5 3 4v21q0 4-4 3L8 43q-3-.5-3-4Z"/>
+              <path d="m48 23 6-5"/>
+              <path stroke-width="2.6" d="m15 24.5 6 6.5-6 4.3M26 37l10 1.7"/>
+            </svg>
+            <svg class="line out" aria-hidden="true"><use href="#external"/></svg>
+          </div>
+          <h3 data-en="Setup scripts">环境配置脚本</h3>
+          <p data-en="I adapted these scripts to set up Anaconda and Ollama on servers without sudo access.">我改写了一组脚本，方便在没有 sudo 权限的服务器上配置 Anaconda 和 Ollama。</p>
+          <div class="tags" lang="en"><span>Shell</span><span>Linux</span><span>Ollama</span></div>
+        </a>
+        <a class="project" href="https://github.com/CarterYin/Ubuntu_Windows" target="_blank" rel="noopener noreferrer">
+          <div class="project-top">
+            <svg class="art-icon windows" viewBox="0 0 60 56" aria-hidden="true">
+              <path fill="var(--tone)" d="M19 11q0-3 3-2l31 5q2 .3 2 3v21q0 3-3 2l-31-5q-2-.2-2-3Z"/>
+              <path d="m19 17 36 6"/>
+              <path fill="var(--front)" d="M5 26q0-3 3-4l31-6q3-.5 3 2v23q0 2-3 3L8 50q-3 .5-3-2Z"/>
+              <path d="M5 31l37-7m-31 2h.01m4-.7h.01"/>
+              <path fill="var(--tone)" d="m11 36 9-2v8l-9 2Zm14-3 10-2v8l-10 2Z"/>
+            </svg>
+            <svg class="line out" aria-hidden="true"><use href="#external"/></svg>
+          </div>
+          <h3 data-en="Dual-boot notes">双系统笔记</h3>
+          <p data-en="How I mounted Windows drives in Ubuntu 24.04 and fixed the problem of files opening as read-only.">记录我在 Ubuntu 24.04 下挂载 Windows 磁盘、解决文件只读问题的过程。</p>
+          <div class="tags" lang="en"><span>Ubuntu</span><span>Windows</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 自定义 4 · 联系方式，修改邮箱时请同时修改 href 和链接文字 -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title" data-en="Get in touch">联系我</h2>
+        <p data-en="If you’ve used one of my templates or scripts, I’d love to hear how it went.">用过这里的模板或脚本？欢迎来信聊聊。</p>
+      </div>
+      <div class="email">
+        <a href="mailto:yinchao050313@gmail.com" id="email"><svg class="line" aria-hidden="true"><use href="#mail"/></svg>yinchao050313@gmail.com</a>
+        <button id="copy-email" aria-label="复制邮箱"><svg class="line" aria-hidden="true"><use href="#copy"/></svg></button>
+        <span role="status" id="feedback"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <a href="https://github.com/CarterYin" target="_blank" rel="noopener noreferrer">
+      <svg aria-hidden="true" class="gh"><use href="#github"/></svg>@CarterYin
+    </a>
+    <a href="#top"><span data-en="Back to top">回到顶部</span><svg class="line up" aria-hidden="true"><use href="#forward"/></svg></a>
+  </footer>
+  <script>
+    const $ = selector => document.querySelector(selector);
+    const save = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
+    const english = () => root.lang === 'en';
+    const dark = () => root.dataset.theme === 'dark';
+    const label = (selector, text) => {
+      $(selector).setAttribute('aria-label', text);
+      $(selector).title = text;
+    };
+
+    // 语言和配色
+    const chineseTitle = document.title;
+    const translated = document.querySelectorAll('[data-en]');
+    for (const el of translated) el.dataset.zh = el.textContent;
+    function themeLabel() {
+      label('#theme', dark()
+        ? (english() ? 'Switch to light mode' : '切换到浅色模式')
+        : (english() ? 'Switch to dark mode' : '切换到深色模式'));
+    }
+    function translate() {
+      const en = english();
+      for (const el of translated) el.textContent = en ? el.dataset.en : el.dataset.zh;
+      document.title = en ? $('#name').firstChild.textContent + ' · Portfolio' : chineseTitle;
+      $('#language').lang = en ? 'zh-CN' : 'en';
+      $('#language span').textContent = en ? '中文' : 'EN';
+      label('#language', en ? '切换到中文' : 'Switch to English');
+      label('#copy-email', en ? 'Copy email address' : '复制邮箱地址');
+      label('#prev', en ? 'Previous shape' : '上一个图形');
+      label('#next', en ? 'Next shape' : '下一个图形');
+      $('canvas').title = en ? 'Drag to rotate · Double-click to reset' : '拖动旋转，双击复位';
+      themeLabel();
+    }
+    translate();
+    $('#language').onclick = () => {
+      root.lang = english() ? 'zh-CN' : 'en';
+      translate();
+      save('cy-lang', root.lang);
+    };
+    $('#theme').onclick = () => {
+      root.dataset.theme = dark() ? 'light' : 'dark';
+      themeLabel();
+      draw();
+      save('cy-theme', root.dataset.theme);
+    };
+
+    // 在不支持复制功能的浏览器中选中邮箱，方便手动复制。
+    let resetCopy;
+    $('#copy-email').onclick = async () => {
+      clearTimeout(resetCopy);
+      try {
+        await navigator.clipboard.writeText($('#email').textContent.trim());
+        $('#copy-email use').setAttribute('href', '#check');
+        $('#feedback').textContent = english() ? 'Copied' : '已复制';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents($('#email'));
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        $('#feedback').textContent = english() ? 'Selected for manual copying' : '已选中，请手动复制';
+      }
+      resetCopy = setTimeout(() => {
+        $('#copy-email use').setAttribute('href', '#copy');
+        $('#feedback').textContent = '';
+      }, 2600);
+    };
+
+    // 可拖动的曲线插图 · 无外部依赖，静止时无需持续渲染。
+    const canvas = $('canvas'), ctx = canvas.getContext('2d');
+    const { sin, cos, PI } = Math, tau = 2 * PI;
+    const shapes = [
+      {
+        name: 'Trefoil Knot', n: 214, m: 42, radius: .805, angle: [.36, -.28, -.22],
+        curve: t => [sin(t) + 2*sin(2*t), cos(t) - 2*cos(2*t), -1.08*sin(3*t)]
+      },
+      {
+        name: 'Infinity Loop', n: 164, m: 40, radius: .76, angle: [.35, -.17, -.33],
+        curve: t => [2.2*cos(t), 1.65*sin(2*t), 1.25*sin(t)]
+      },
+      {
+        name: 'Cinquefoil Knot', n: 282, m: 32, radius: .56, angle: [.38, -.06, .15],
+        curve: t => [(2.36 + cos(5*t))*cos(2*t), (2.36 + cos(5*t))*sin(2*t), sin(5*t)]
+      }
+    ];
+    const unit = v => { const length = Math.hypot(...v); return v.map(x => x / length); };
+    const cross = ([a,b,c], [x,y,z]) => [b*z-c*y, c*x-a*z, a*y-b*x];
+    let current = 0, mesh, pitch, yaw, roll;
+    function selectShape(index) {
+      current = (index + shapes.length) % shapes.length;
+      const { n, m, radius, curve, angle, name } = shapes[current];
+      [pitch, yaw, roll] = angle;
+      $('#number').textContent = 'FIG. ' + String(current + 1).padStart(2, '0');
+      $('#model').textContent = name;
+      // 在曲线上取样，沿法平面画出每一个环。
+      mesh = Array.from({length: n+1}, (_,i) => {
+        const t = tau*i/n, p = curve(t);
+        const tangent = unit(curve(t+.0001).map((a,k) => a-p[k]));
+        const a = unit(cross(tangent, [0,0,1])), b = cross(tangent, a);
+        return Array.from({length: m+1}, (_,j) => {
+          const v = tau*j/m;
+          return p.map((value,k) => value + radius * (a[k]*cos(v) + b[k]*sin(v)));
+        });
+      });
+      draw();
+    }
+    function draw() {
+      if (!ctx) return;
+      const {n,m} = shapes[current];
+      const w = Math.round(canvas.clientWidth * 2), h = Math.round(w * 13/18);
+      if (!w) return;
+      if (canvas.width !== w) { canvas.width = w; canvas.height = h; }
+      const ca=cos(pitch), sa=sin(pitch), cb=cos(yaw), sb=sin(yaw), cc=cos(roll), sc=sin(roll);
+      let top=Infinity, left=Infinity, bottom=-Infinity, right=-Infinity;
+      const points = mesh.map(row => row.map(([x0,y0,z0]) => {
+        const y1 = y0*ca-z0*sa, z1 = y0*sa+z0*ca;
+        const x1 = x0*cb-z1*sb, z = x0*sb+z1*cb;
+        const x = (x1*cc-y1*sc)*1.13, y = x1*sc+y1*cc;
+        left=Math.min(x,left); right=Math.max(x,right);
+        top=Math.min(y,top); bottom=Math.max(y,bottom);
+        return {x,y,z};
+      }));
+      // 将可见网格按深度排序，远处的面先画。
+      const faces = [];
+      for (let i=0; i<n; i++) for (let j=0; j<m; j++) {
+        const a=points[i][j], b=points[i+1][j], c=points[i+1][j+1], d=points[i][j+1];
+        if ((b.x-a.x)*(d.y-a.y) > (b.y-a.y)*(d.x-a.x)) continue;
+        faces.push({a,b,c,d, depth:(a.z+b.z+c.z+d.z)/4});
+      }
+      faces.sort((a,b) => a.depth-b.depth);
+      const scale = Math.min(w*.94/(right-left), h*.96/(bottom-top));
+      ctx.resetTransform();
+      ctx.clearRect(0,0,w,h);
+      ctx.translate(w/2,h/2);
+      ctx.scale(scale,scale);
+      ctx.translate(-(right+left)/2, -(bottom+top)/2);
+      ctx.strokeStyle = getComputedStyle(root).getPropertyValue('--mesh').trim();
+      ctx.lineWidth = Math.max(1.28, w/620)/scale;
+      ctx.lineJoin = 'round';
+      const isDark = dark();
+      for (const {a,b,c,d,depth} of faces) {
+        ctx.fillStyle = isDark
+          ? 'hsl(226, 55%, ' + Math.round(18+depth*3.2) + '%)'
+          : 'hsl(226, 100%, ' + Math.round(88+depth*6.7) + '%)';
+        ctx.beginPath();
+        ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.lineTo(c.x,c.y); ctx.lineTo(d.x,d.y);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+    }
+    selectShape(0);
+    if ('ResizeObserver' in window) new ResizeObserver(() => {
+      if (canvas.clientWidth * 2 !== canvas.width) draw();
+    }).observe(canvas);
+    $('#prev').onclick = () => selectShape(current - 1);
+    $('#next').onclick = () => selectShape(current + 1);
+    canvas.ondblclick = () => selectShape(current);
+    let start, pending = false;
+    canvas.onpointerdown = event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      start = {x:event.clientX, y:event.clientY, pitch, yaw};
+      canvas.setPointerCapture(event.pointerId);
+    };
+    canvas.onpointermove = event => {
+      if (!start || !canvas.hasPointerCapture(event.pointerId)) return;
+      pitch = start.pitch - (event.clientY - start.y) * .009;
+      yaw = start.yaw - (event.clientX - start.x) * .009;
+      if (!pending) {
+        pending = true;
+        requestAnimationFrame(() => { pending=false; draw(); });
+      }
+    };
+    canvas.onlostpointercapture = () => { start = null; };
+  </script>
+  <!-- GitHub mark · @primer/octicons
+MIT License
+
+Copyright (c) 2026 GitHub Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+  -->
+</body>
+</html>
