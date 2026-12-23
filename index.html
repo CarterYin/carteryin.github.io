@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- 自定义 1 · 页签标题、搜索摘要与主色 -->
   <title>CarterYin · 个人主页</title>
-  <meta name="description" content="CarterYin 的个人主页，分享 LaTeX 与 Typst 排版模板、开发环境配置脚本和 Ubuntu 双系统笔记。">
+  <meta name="description" content="CarterYin 的个人主页。我是人工智能专业的学生。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='none' stroke='%232D50F7' stroke-width='5.5' d='M20 1v38M1 20h38M3.55 10l32.9 20m0-20L3.55 30M10 3.55l20 32.9m0-32.9L10 36.45'/%3E%3C/svg%3E">
   <script>
     // 即使浏览器不允许保存偏好，页面也可以正常使用。
@@ -95,20 +95,17 @@
     .vline { height: 18px; width: 1px; background: var(--border); }
     #theme { width: 38px; margin-inline: -5px -9px; }
     #theme svg { width: 21px; height: 21px; }
-    .sun, [data-theme="dark"] .moon, html:not(.js) :is(.tools,.art,#copy-email) { display: none; }
+    .sun, [data-theme="dark"] .moon, html:not(.js) :is(.tools,.art,.copy-email) { display: none; }
     [data-theme="dark"] .sun { display: block; }
 
     /* 简介和图形 */
     .hero { display: grid; grid-template-columns: 52% 48%; align-items: center; padding-block: clamp(52px,5vw,76px) clamp(48px,4.6vw,68px); }
     .intro { padding-block: 25px; }
-    .hello { color: var(--blue); font-weight: 600; font-size: 19px; display: flex; align-items: center; gap: 13px; letter-spacing: .035em; }
-    .hello::before { content: ""; width: 32px; height: 2px; background: currentColor; }
-    h1 { font-size: clamp(64px, 8.1vw, 112px); font-weight: 700; line-height: 1.07; letter-spacing: -.028em; font-kerning: none; margin: 11px 0 23px -.045em; }
+    h1 { font-size: clamp(64px, 8.1vw, 112px); font-weight: 700; line-height: 1.07; letter-spacing: -.028em; font-kerning: none; margin: 0 0 20px -.045em; }
     h1 span { color: var(--blue); }
-    .bio { color: var(--body); font-size: clamp(16px,1.36vw,18px); line-height: 1.86; padding-right: 24px; }
-    .bio span { display: block; }
+    .bio::before { content: ""; display: inline-block; vertical-align: middle; width: 26px; height: 2px; background: var(--blue); margin: 0 13px 3px 0; }
+    .bio { color: var(--body); font-size: clamp(18px,1.56vw,21px); line-height: 1.68; padding-right: 24px; }
     :lang(en) .bio { max-width: 475px; line-height: 1.62; }
-    :lang(en) .bio span { display: inline; }
     .actions { margin-top: 36px; gap: 15px; }
     .button { min-height: 50px; border-radius: 9px; padding: 0 22px; font-size: 15px; gap: 10px; font-weight: 500; justify-content: center; }
     .primary { background: var(--fg); color: var(--bg); }
@@ -134,7 +131,7 @@
     #number { color: var(--blue); }
     #model::before { content: "/"; margin-right: 10px; opacity: .48; }
     .controls { gap: 6px; }
-    .controls button, #copy-email { width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); }
+    .controls button, .copy-email { width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); }
     .controls svg { width: 15px; height: 15px; }
 
     /* 项目和联系 */
@@ -158,30 +155,33 @@
     .windows { --ink: #007d6f; --tone: #7fdbc9; --front: #dafaf1; }
     [data-theme="dark"] .art-icon { filter: brightness(1.12); }
     h3 { font-size: 21px; letter-spacing: -.025em; font-weight: 620; line-height: 1.4; }
-    .project p, #contact p { margin-top: 10px; color: var(--body); line-height: 1.8; font-size: 15px; }
+    .project p { margin-top: 10px; color: var(--body); line-height: 1.8; font-size: 15px; }
     .project p { flex: 1; }
     .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 24px; }
     .tags span { background: var(--chip); padding: 5px 8px; color: var(--body); font: 12px/1.3 var(--mono); border-radius: 5px; }
     #contact { gap: 22px; padding-block: 60px; }
-    .email { position: relative; gap: 13px; }
+     .addresses { display: grid; gap: 18px; }
+    .email { position: relative; gap: 16px; }
+    .kind { color: var(--muted); font-size: 14px; min-width: 70px; }
+    .copy-email { flex: none; margin-left: auto; }
+    .feedback:not(:empty) { padding: 3px 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; z-index: 1; }
     .email a { gap: 10px; font-size: clamp(16px,1.45vw,20px); letter-spacing: -.018em; font-weight: 500; }
-    #copy-email { border-radius: 7px; color: var(--body); }
-    #copy-email svg { width: 16px; height: 16px; }
-    #feedback { position: absolute; top: calc(100% + 6px); right: 0; font-size: 13px; color: var(--blue); }
+    .copy-email { border-radius: 7px; color: var(--body); }
+    .copy-email svg { width: 16px; height: 16px; }
+    .feedback { position: absolute; bottom: calc(100% + 2px); right: 0; font-size: 13px; color: var(--blue); }
     footer { padding-block: 26px 34px; color: var(--muted); font-size: 14px; }
     footer a { gap: 8px; padding-block: 6px; }
     footer .gh, footer .line { width: 18px; height: 18px; }
     @media (hover: hover) {
       .brand:hover svg { transform: rotate(60deg); }
-      button:hover, nav a:hover, .more:hover, .email a:hover, footer a:hover, .project:hover .out, #copy-email:hover { color: var(--blue); }
+      button:hover, nav a:hover, .more:hover, .email a:hover, footer a:hover, .project:hover .out, .copy-email:hover { color: var(--blue); }
       .primary:hover { background: var(--blue); transform: translateY(-2px); }
-      .secondary:hover, .controls button:hover, #copy-email:hover { border-color: var(--blue); color: var(--blue); }
+      .secondary:hover, .controls button:hover, .copy-email:hover { border-color: var(--blue); color: var(--blue); }
       .project:hover { border-color: var(--blue); transform: translateY(-4px); box-shadow: 0 10px 24px #213b8e0a; }
     }
     @media (max-width: 1090px) {
       .wrap { width: 89%; }
       .hero { padding-block: 45px; }
-      .bio span { display: inline; }
       .bio { max-width: 410px; text-wrap: balance; }
       .actions { margin-top: 26px; }
       .button { padding-inline: 17px; }
@@ -193,7 +193,6 @@
       nav { gap: 26px; }
       .tools { margin-left: 28px; }
       .intro { padding-block: 10px; }
-      .hello { font-size: 16px; }
       .button { font-size: 14px; padding-inline: 14px; min-height: 46px; gap: 7px; }
       .actions { gap: 10px; }
       .project { padding: 18px; }
@@ -212,14 +211,13 @@
       .intro { padding: 0; }
       h1 { font-size: min(17vw, 91px); margin: 9px 0 17px -.04em; }
       .bio { padding: 0; line-height: 1.8; max-width: 100%; }
-      .bio span { display: block; }
       .actions { margin-top: 25px; gap: 12px; }
       .button { padding-inline: 16px; font-size: 14px; }
       .art { max-width: 410px; margin: auto; }
       .plot { background-size: 16px 16px; }
       figcaption { margin-top: 8px; }
       .controls { gap: 9px; }
-      .controls button, #copy-email { width: 36px; height: 36px; }
+      .controls button, .copy-email { width: 36px; height: 36px; }
       #projects, #contact { padding-block: 36px 44px; }
       .section-head { margin-bottom: 20px; }
       .projects { grid-template-columns: 1fr; }
@@ -231,14 +229,18 @@
       h3 { font-size: 20px; }
       .more { font-size: 13px; }
       .art-icon { width: 49px; height: 46px; }
-      .email { gap: 9px; }
+      .addresses { width: 100%; }
+      .email { display: grid; grid-template-columns: 1fr auto; gap: 2px 6px; }
+      .kind { grid-column: 1; font-size: 13px; }
+      .email a { grid-column: 1; font-size: clamp(14px,4.3vw,18px); }
+      .copy-email { grid-column: 2; grid-row: 1 / 3; }
+      .bio { font-size: 18px; }
+      .bio::before { width: 20px; margin-right: 10px; }
+      .intro h1 { margin-top: 0; }
       footer { padding-block: 18px 24px; }
     }
     @media (max-width: 425px) {
-      .bio { font-size: 15px; }
-      .bio span { display: inline; }
-      .hello { font-size: 16px; }
-      .hello::before { width: 24px; }
+      .bio { font-size: 17px; }
       .actions { gap: 10px; }
       .button { padding-inline: 13px; }
       :lang(en) .primary .out { display: none; }
@@ -267,7 +269,6 @@
     </symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5.5 18.5l13-13M5.5 5.5h13v13"/></symbol>
     <symbol id="forward" viewBox="0 0 24 24"><path d="M3.5 12h17m-7-7 7 7-7 7"/></symbol>
-    <symbol id="mail" viewBox="0 0 24 24"><rect x="2.3" y="4.5" width="19.4" height="15" rx="2.6"/><path d="m3.2 6 8.8 7L21 6"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 4V3H5a2 2 0 0 0-2 2v10h1"/></symbol>
     <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
     <symbol id="github" viewBox="0 0 24 24">
@@ -281,7 +282,7 @@
       <a class="brand" href="#top"><svg aria-hidden="true"><use href="#star"/></svg>CarterYin</a>
       <nav>
         <a href="#top" aria-current="location" data-en="Home">首页</a>
-        <a href="#projects" data-en="Projects">项目</a>
+        <a href="#projects" data-en="Resources">资料</a>
         <a href="#contact" data-en="Contact">联系</a>
       </nav>
       <div class="tools">
@@ -302,12 +303,8 @@
     <!-- 自定义 2 · 中文写在标签内，英文写在对应的 data-en 中 -->
     <section class="hero" aria-labelledby="name">
       <div class="intro">
-        <p class="hello" data-en="Hello, I’m">你好，我是</p>
         <h1 id="name">CarterYin<span>.</span></h1>
-        <p class="bio">
-          <span data-en="I study AI, write scripts, and experiment with type.">我在学人工智能，喜欢写脚本，也爱折腾排版。</span>
-          <span data-en="These are the tools, templates, and notes I use most.">这里收录了我常用的工具、模板和学习笔记。</span>
-        </p>
+        <p class="bio" data-en="I’m an artificial intelligence student.">我是人工智能专业的学生。</p>
         <div class="actions">
           <a class="button primary" href="https://github.com/CarterYin" target="_blank" rel="noopener noreferrer">
             <svg aria-hidden="true" class="gh"><use href="#github"/></svg>
@@ -315,7 +312,7 @@
             <svg class="line out" aria-hidden="true"><use href="#external"/></svg>
           </a>
           <a class="button secondary" href="#projects">
-            <span data-en="View projects">浏览项目</span>
+            <span data-en="Resources">查看资料</span>
             <svg class="line down" aria-hidden="true"><use href="#forward"/></svg>
           </a>
         </div>
@@ -339,7 +336,7 @@
     <!-- 自定义 3 · 每个 <a class="project"> 对应一个项目，复制整个标签即可增加一个 -->
     <section id="projects" aria-labelledby="selected">
       <div class="section-head">
-        <h2 id="selected" data-en="Selected projects">精选项目</h2>
+        <h2 id="selected" data-en="Resources">资料索引</h2>
         <a class="more" href="https://github.com/CarterYin?tab=repositories" target="_blank" rel="noopener noreferrer">
           <span data-en="All repositories">全部仓库</span><svg class="line" aria-hidden="true"><use href="#external"/></svg>
         </a>
@@ -356,7 +353,7 @@
             <svg class="line out" aria-hidden="true"><use href="#external"/></svg>
           </div>
           <h3 data-en="Typesetting kit">排版模板集</h3>
-          <p data-en="My LaTeX, Typst, and Quarkdown templates, with examples and links to reference guides.">我常用的 LaTeX、Typst 和 Quarkdown 模板，附排版示例和参考资料。</p>
+          <p data-en="LaTeX, Typst, and Quarkdown templates, examples, and reference guides.">LaTeX、Typst 和 Quarkdown 的排版模板、示例和参考资料。</p>
           <div class="tags" lang="en"><span>LaTeX</span><span>Typst</span><span>Quarkdown</span></div>
         </a>
         <a class="project" href="https://github.com/CarterYin/scripts" target="_blank" rel="noopener noreferrer">
@@ -370,7 +367,7 @@
             <svg class="line out" aria-hidden="true"><use href="#external"/></svg>
           </div>
           <h3 data-en="Setup scripts">环境配置脚本</h3>
-          <p data-en="I adapted these scripts to set up Anaconda and Ollama on servers without sudo access.">我改写了一组脚本，方便在没有 sudo 权限的服务器上配置 Anaconda 和 Ollama。</p>
+          <p data-en="Scripts for setting up Anaconda and Ollama on servers without sudo access.">在没有 sudo 权限的服务器上配置 Anaconda 和 Ollama 的脚本。</p>
           <div class="tags" lang="en"><span>Shell</span><span>Linux</span><span>Ollama</span></div>
         </a>
         <a class="project" href="https://github.com/CarterYin/Ubuntu_Windows" target="_blank" rel="noopener noreferrer">
@@ -385,7 +382,7 @@
             <svg class="line out" aria-hidden="true"><use href="#external"/></svg>
           </div>
           <h3 data-en="Dual-boot notes">双系统笔记</h3>
-          <p data-en="How I mounted Windows drives in Ubuntu 24.04 and fixed the problem of files opening as read-only.">记录我在 Ubuntu 24.04 下挂载 Windows 磁盘、解决文件只读问题的过程。</p>
+          <p data-en="Notes on mounting Windows drives in Ubuntu 24.04 and fixing read-only access.">在 Ubuntu 24.04 中挂载 Windows 磁盘及解决文件只读问题的方法。</p>
           <div class="tags" lang="en"><span>Ubuntu</span><span>Windows</span></div>
         </a>
       </div>
@@ -393,14 +390,20 @@
 
     <!-- 自定义 4 · 联系方式，修改邮箱时请同时修改 href 和链接文字 -->
     <section id="contact" aria-labelledby="contact-title">
-      <div>
-        <h2 id="contact-title" data-en="Get in touch">联系我</h2>
-        <p data-en="If you’ve used one of my templates or scripts, I’d love to hear how it went.">用过这里的模板或脚本？欢迎来信聊聊。</p>
-      </div>
-      <div class="email">
-        <a href="mailto:yinchao050313@gmail.com" id="email"><svg class="line" aria-hidden="true"><use href="#mail"/></svg>yinchao050313@gmail.com</a>
-        <button id="copy-email" aria-label="复制邮箱"><svg class="line" aria-hidden="true"><use href="#copy"/></svg></button>
-        <span role="status" id="feedback"></span>
+      <h2 id="contact-title" data-en="Contact">联系我</h2>
+      <div class="addresses">
+        <div class="email">
+          <span class="kind" data-en="University">学校邮箱</span>
+          <a href="mailto:yinchao23@mails.ucas.ac.cn" id="school-email">yinchao23@mails.ucas.ac.cn</a>
+          <button class="copy-email" aria-label="复制学校邮箱"><svg class="line" aria-hidden="true"><use href="#copy"/></svg></button>
+          <span role="status" class="feedback"></span>
+        </div>
+        <div class="email">
+          <span class="kind" data-en="Personal">个人邮箱</span>
+          <a href="mailto:yinchao050313@gmail.com" id="personal-email">yinchao050313@gmail.com</a>
+          <button class="copy-email" aria-label="复制个人邮箱"><svg class="line" aria-hidden="true"><use href="#copy"/></svg></button>
+          <span role="status" class="feedback"></span>
+        </div>
       </div>
     </section>
   </main>
@@ -437,7 +440,12 @@
       $('#language').lang = en ? 'zh-CN' : 'en';
       $('#language span').textContent = en ? '中文' : 'EN';
       label('#language', en ? '切换到中文' : 'Switch to English');
-      label('#copy-email', en ? 'Copy email address' : '复制邮箱地址');
+      for (const row of document.querySelectorAll('.email')) {
+        const kind = row.querySelector('.kind').textContent;
+        const button = row.querySelector('.copy-email');
+        button.title = en ? 'Copy ' + kind.toLowerCase() + ' email address' : '复制' + kind;
+        button.setAttribute('aria-label', button.title);
+      }
       label('#prev', en ? 'Previous shape' : '上一个图形');
       label('#next', en ? 'Next shape' : '下一个图形');
       $('canvas').title = en ? 'Drag to rotate · Double-click to reset' : '拖动旋转，双击复位';
@@ -457,26 +465,31 @@
     };
 
     // 在不支持复制功能的浏览器中选中邮箱，方便手动复制。
-    let resetCopy;
-    $('#copy-email').onclick = async () => {
-      clearTimeout(resetCopy);
-      try {
-        await navigator.clipboard.writeText($('#email').textContent.trim());
-        $('#copy-email use').setAttribute('href', '#check');
-        $('#feedback').textContent = english() ? 'Copied' : '已复制';
-      } catch {
-        const range = document.createRange();
-        range.selectNodeContents($('#email'));
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-        $('#feedback').textContent = english() ? 'Selected for manual copying' : '已选中，请手动复制';
-      }
-      resetCopy = setTimeout(() => {
-        $('#copy-email use').setAttribute('href', '#copy');
-        $('#feedback').textContent = '';
-      }, 2600);
-    };
+    for (const row of document.querySelectorAll('.email')) {
+      const button = row.querySelector('.copy-email');
+      const address = row.querySelector('a');
+      const feedback = row.querySelector('.feedback');
+      let resetCopy;
+      button.onclick = async () => {
+        clearTimeout(resetCopy);
+        try {
+          await navigator.clipboard.writeText(address.textContent.trim());
+          button.querySelector('use').setAttribute('href', '#check');
+          feedback.textContent = english() ? 'Copied' : '已复制';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(address);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          feedback.textContent = english() ? 'Selected for manual copying' : '已选中，请手动复制';
+        }
+        resetCopy = setTimeout(() => {
+          button.querySelector('use').setAttribute('href', '#copy');
+          feedback.textContent = '';
+        }, 2600);
+      };
+    }
 
     // 可拖动的曲线插图 · 无外部依赖，静止时无需持续渲染。
     const canvas = $('canvas'), ctx = canvas.getContext('2d');
