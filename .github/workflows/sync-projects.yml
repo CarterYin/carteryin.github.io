@@ -1,0 +1,68 @@
+name: Sync public projects
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/**', 'index.html']
+
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: public-projects
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'CarterYin/carteryin.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+      - name: Verify visibility and regenerate the project list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B .github/render.py
+      - name: Commit only generated changes
+        run: |
+          git add -- index.html
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Sync verified public repositories"
+          git push origin HEAD:main
+      # GITHUB_TOKEN pushes alone do not start a branch-based Pages build.
+      - name: Publish the new revision or recover an interrupted deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          endpoint="repos/$GITHUB_REPOSITORY/pages/builds"
+          head=$(git rev-parse HEAD)
+          current=$(gh api "$endpoint/latest" --jq '[.commit,.status] | join(" ")')
+          case "$current" in
+            "$head built") echo "Pages is up to date."; exit 0 ;;
+            "$head building"|"$head queued") echo "Waiting for Pages." ;;
+            *) gh api --method POST "$endpoint" --silent ;;
+          esac
+          for attempt in {1..25}; do
+            sleep 8
+            current=$(gh api "$endpoint/latest" --jq '[.commit,.status] | join(" ")')
+            if [[ "$current" == "$head built" ]]; then
+              echo "Published $head"
+              exit 0
+            fi
+            if [[ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$head" ]]; then
+              echo "A newer commit superseded this run."
+              exit 0
+            fi
+          done
+          echo "::error::Pages did not finish publishing $head. The next run will recheck it."
+          exit 1

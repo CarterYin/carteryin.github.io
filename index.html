@@ -150,6 +150,7 @@
       grid-column: span 2; display: flex; flex-direction: column; padding: clamp(20px,2.05vw,28px);
       border-radius: 16px; border: 1px solid var(--border); background: var(--surface);
     }
+    .project h3, .project p { overflow-wrap: anywhere; }
     .project-top { align-items: start; margin-bottom: 20px; }
     .project-top .out { color: var(--muted); width: 21px; height: 21px; }
     .art-icon { margin: -3px 0 0 -3px; width: 56px; height: 53px; stroke: var(--ink); stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.8; }
@@ -341,7 +342,7 @@
       <noscript><svg class="static-mark" aria-hidden="true"><use href="#carter"/></svg></noscript>
     </section>
 
-    <!-- 自定义 3 · 每个 <a class="project"> 对应一个项目，复制整个标签即可增加一个 -->
+    <!-- 项目列表由 GitHub Actions 同步。定制卡片保存在 .github/cards/。 -->
     <section id="projects" aria-labelledby="selected">
       <div class="section-head">
         <h2 id="selected" data-en="Public projects">公开项目</h2>
@@ -350,6 +351,7 @@
         </a>
       </div>
       <div class="projects">
+<!-- public-projects:start -->
         <a class="project" href="https://github.com/CarterYin/latex_typst_quarkdown" target="_blank" rel="noopener noreferrer">
           <div class="project-top">
             <svg class="art-icon paper" viewBox="0 0 60 56" aria-hidden="true">
@@ -429,6 +431,7 @@
           <p data-en="The README, banner artwork, and icons used on my GitHub profile.">GitHub 个人资料页的 README、横幅和图标。</p>
           <div class="tags" lang="en"><span>Markdown</span><span>SVG</span></div>
         </a>
+<!-- public-projects:end -->
       </div>
     </section>
 
