@@ -6,7 +6,7 @@
   <!-- 自定义 1 · 页签标题、搜索摘要与主色 -->
   <title>CarterYin · 个人主页</title>
   <meta name="description" content="CarterYin 的个人主页。我是人工智能专业的学生。">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='none' stroke='%232D50F7' stroke-width='5.5' d='M20 1v38M1 20h38M3.55 10l32.9 20m0-20L3.55 30M10 3.55l20 32.9m0-32.9L10 36.45'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cpath%20fill%3D%22%233057f6%22%20d%3D%22M20%201%2037%2010.5%2028.6%2015.3%2020%2010.5%2011.4%2015.3v9.4l8.6%204.8%208.6-4.8%208.4%204.8L20%2039%203%2029.5v-19Z%22/%3E%20%20%20%20%20%20%3Cpath%20fill%3D%22%236489ff%22%20d%3D%22M20%201%2037%2010.5%2028.6%2015.3%2020%2010.5%203%2020v-9.5Z%22/%3E%20%20%20%20%20%20%3Cpath%20fill%3D%22%23173bc9%22%20d%3D%22M3%2020v9.5L20%2039v-9.5Z%22/%3E%3C/svg%3E">
   <script>
     // 即使浏览器不允许保存偏好，页面也可以正常使用。
     const root = document.documentElement;
@@ -124,7 +124,7 @@
     .plot i:nth-child(4) { bottom: 0; right: 0; }
     canvas { display: block; width: 100%; height: auto; aspect-ratio: 18 / 13; cursor: grab; touch-action: pan-y; }
     canvas:active { cursor: grabbing; }
-    .static-star { width: 60%; height: auto; aspect-ratio: 1; margin: auto; color: var(--blue); }
+    .static-mark { width: 60%; height: auto; aspect-ratio: 1; margin: auto; color: var(--blue); }
     figcaption, .fig-label, .controls { display: flex; align-items: center; }
     figcaption { justify-content: center; gap: 17px; margin-top: 14px; color: var(--muted); }
     .fig-label { font: 11px var(--mono); letter-spacing: .085em; text-transform: uppercase; gap: 10px; }
@@ -142,14 +142,19 @@
     h2 { font-weight: 650; font-size: 29px; letter-spacing: -.035em; line-height: 1.35; }
     .more { font-size: 14px; font-weight: 500; gap: 6px; padding-block: 8px; }
     .more svg { width: 16px; height: 16px; }
-    .projects { display: grid; grid-template-columns: repeat(3,1fr); gap: clamp(16px,1.65vw,24px); }
+    .projects { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: clamp(16px,1.65vw,24px); }
+    .project:nth-last-child(2):nth-child(3n+1), .project:last-child:nth-child(3n+2) { grid-column: span 3; }
+    .project:last-child:nth-child(3n+1) { grid-column: span 6; }
+    .slug { font: 13px/1.5 var(--mono); color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
     .project {
-      display: flex; flex-direction: column; padding: clamp(20px,2.05vw,28px);
+      grid-column: span 2; display: flex; flex-direction: column; padding: clamp(20px,2.05vw,28px);
       border-radius: 16px; border: 1px solid var(--border); background: var(--surface);
     }
     .project-top { align-items: start; margin-bottom: 20px; }
     .project-top .out { color: var(--muted); width: 21px; height: 21px; }
     .art-icon { margin: -3px 0 0 -3px; width: 56px; height: 53px; stroke: var(--ink); stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.8; }
+    .web { --ink: #c35e15; --tone: #ffbd70; --front: #fff2da; }
+    .profile { --ink: #136fa7; --tone: #74cef0; --front: #e5f7ff; }
     .paper { --ink: #2e50ee; --tone: #94aaff; --front: #e3eaff; }
     .terminal { --ink: #7c48d9; --tone: #b699fa; --front: #f0e7ff; }
     .windows { --ink: #007d6f; --tone: #7fdbc9; --front: #dafaf1; }
@@ -160,7 +165,7 @@
     .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 24px; }
     .tags span { background: var(--chip); padding: 5px 8px; color: var(--body); font: 12px/1.3 var(--mono); border-radius: 5px; }
     #contact { gap: 22px; padding-block: 60px; }
-     .addresses { display: grid; gap: 18px; }
+    .addresses { display: grid; gap: 18px; }
     .email { position: relative; gap: 16px; }
     .kind { color: var(--muted); font-size: 14px; min-width: 70px; }
     .copy-email { flex: none; margin-left: auto; }
@@ -173,7 +178,7 @@
     footer a { gap: 8px; padding-block: 6px; }
     footer .gh, footer .line { width: 18px; height: 18px; }
     @media (hover: hover) {
-      .brand:hover svg { transform: rotate(60deg); }
+      .brand:hover svg { transform: translateY(-2px); }
       button:hover, nav a:hover, .more:hover, .email a:hover, footer a:hover, .project:hover .out, .copy-email:hover { color: var(--blue); }
       .primary:hover { background: var(--blue); transform: translateY(-2px); }
       .secondary:hover, .controls button:hover, .copy-email:hover { border-color: var(--blue); color: var(--blue); }
@@ -221,6 +226,7 @@
       #projects, #contact { padding-block: 36px 44px; }
       .section-head { margin-bottom: 20px; }
       .projects { grid-template-columns: 1fr; }
+      .projects > .project:nth-child(n) { grid-column: auto; }
       .project { padding: 22px; }
       .project-top { margin-bottom: 14px; }
       .tags { margin-top: 18px; }
@@ -264,8 +270,10 @@
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
-    <symbol id="star" viewBox="0 0 40 40">
-      <path stroke="currentColor" stroke-width="5.1" d="M20 1v38M1 20h38M3.55 10l32.9 20m0-20L3.55 30M10 3.55l20 32.9m0-32.9L10 36.45"/>
+    <symbol id="carter" viewBox="0 0 40 40">
+      <path fill="#3057f6" d="M20 1 37 10.5 28.6 15.3 20 10.5 11.4 15.3v9.4l8.6 4.8 8.6-4.8 8.4 4.8L20 39 3 29.5v-19Z"/>
+      <path fill="#6489ff" d="M20 1 37 10.5 28.6 15.3 20 10.5 3 20v-9.5Z"/>
+      <path fill="#173bc9" d="M3 20v9.5L20 39v-9.5Z"/>
     </symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5.5 18.5l13-13M5.5 5.5h13v13"/></symbol>
     <symbol id="forward" viewBox="0 0 24 24"><path d="M3.5 12h17m-7-7 7 7-7 7"/></symbol>
@@ -279,10 +287,10 @@
   <a class="skip" href="#main" data-en="Skip to content">跳到正文</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#star"/></svg>CarterYin</a>
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#carter"/></svg>CarterYin</a>
       <nav>
         <a href="#top" aria-current="location" data-en="Home">首页</a>
-        <a href="#projects" data-en="Resources">资料</a>
+        <a href="#projects" data-en="Projects">项目</a>
         <a href="#contact" data-en="Contact">联系</a>
       </nav>
       <div class="tools">
@@ -312,7 +320,7 @@
             <svg class="line out" aria-hidden="true"><use href="#external"/></svg>
           </a>
           <a class="button secondary" href="#projects">
-            <span data-en="Resources">查看资料</span>
+            <span data-en="View projects">查看项目</span>
             <svg class="line down" aria-hidden="true"><use href="#forward"/></svg>
           </a>
         </div>
@@ -330,15 +338,15 @@
           </span>
         </figcaption>
       </figure>
-      <noscript><svg class="static-star" aria-hidden="true"><use href="#star"/></svg></noscript>
+      <noscript><svg class="static-mark" aria-hidden="true"><use href="#carter"/></svg></noscript>
     </section>
 
     <!-- 自定义 3 · 每个 <a class="project"> 对应一个项目，复制整个标签即可增加一个 -->
     <section id="projects" aria-labelledby="selected">
       <div class="section-head">
-        <h2 id="selected" data-en="Resources">资料索引</h2>
+        <h2 id="selected" data-en="Public projects">公开项目</h2>
         <a class="more" href="https://github.com/CarterYin?tab=repositories" target="_blank" rel="noopener noreferrer">
-          <span data-en="All repositories">全部仓库</span><svg class="line" aria-hidden="true"><use href="#external"/></svg>
+          <span data-en="All on GitHub">全部仓库</span><svg class="line" aria-hidden="true"><use href="#external"/></svg>
         </a>
       </div>
       <div class="projects">
@@ -353,6 +361,7 @@
             <svg class="line out" aria-hidden="true"><use href="#external"/></svg>
           </div>
           <h3 data-en="Typesetting kit">排版模板集</h3>
+          <code class="slug">latex_typst_quarkdown</code>
           <p data-en="LaTeX, Typst, and Quarkdown templates, examples, and reference guides.">LaTeX、Typst 和 Quarkdown 的排版模板、示例和参考资料。</p>
           <div class="tags" lang="en"><span>LaTeX</span><span>Typst</span><span>Quarkdown</span></div>
         </a>
@@ -367,6 +376,7 @@
             <svg class="line out" aria-hidden="true"><use href="#external"/></svg>
           </div>
           <h3 data-en="Setup scripts">环境配置脚本</h3>
+          <code class="slug">scripts</code>
           <p data-en="Scripts for setting up Anaconda and Ollama on servers without sudo access.">在没有 sudo 权限的服务器上配置 Anaconda 和 Ollama 的脚本。</p>
           <div class="tags" lang="en"><span>Shell</span><span>Linux</span><span>Ollama</span></div>
         </a>
@@ -382,8 +392,42 @@
             <svg class="line out" aria-hidden="true"><use href="#external"/></svg>
           </div>
           <h3 data-en="Dual-boot notes">双系统笔记</h3>
+          <code class="slug">Ubuntu_Windows</code>
           <p data-en="Notes on mounting Windows drives in Ubuntu 24.04 and fixing read-only access.">在 Ubuntu 24.04 中挂载 Windows 磁盘及解决文件只读问题的方法。</p>
           <div class="tags" lang="en"><span>Ubuntu</span><span>Windows</span></div>
+        </a>
+        <a class="project" href="https://github.com/CarterYin/carteryin.github.io" target="_blank" rel="noopener noreferrer">
+          <div class="project-top">
+            <svg class="art-icon web" viewBox="0 0 60 56" aria-hidden="true">
+              <path fill="var(--tone)" d="M5 15 12 9q1-1 4-1l37 5q2 .5 2 4v24l-7 6Z"/>
+              <path fill="var(--front)" d="M5 18q0-4 4-3l36 5q3 .5 3 4v21q0 4-4 3L8 43q-3-.5-3-4Z"/>
+              <path d="m48 22 6-6M5 23l43 6m-37-9h.1m4 .5h.1m4 .5h.1"/>
+              <path fill="none" d="m20 30-5 3.5 5 5m12-7 5 5-5 3.5m-8 0 4-10"/>
+            </svg>
+            <svg class="line out" aria-hidden="true"><use href="#external"/></svg>
+          </div>
+          <h3 data-en="Website source">个人网站源码</h3>
+          <code class="slug">carteryin.github.io</code>
+          <p data-en="Source for this bilingual site, including the interactive 3D curves.">本站的中英文页面、深浅主题和交互式三维曲线。</p>
+          <div class="tags" lang="en"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        </a>
+        <a class="project" href="https://github.com/CarterYin/CarterYin" target="_blank" rel="noopener noreferrer">
+          <div class="project-top">
+            <svg class="art-icon profile" viewBox="0 0 60 56" aria-hidden="true">
+              <path fill="var(--tone)" d="M11 13q0-3 3-3l36-5q3-.3 3 3v25q0 3-3 3l-36 5q-3 .3-3-3Z"/>
+              <path fill="var(--front)" d="M6 21q0-3 3-3l36-5q3-.3 3 3v25q0 3-3 3l-36 5q-3 .3-3-3Z"/>
+              <g transform="skewY(-8)">
+                <circle fill="var(--tone)" cx="19" cy="31" r="4"/>
+                <path fill="var(--tone)" d="M12 43a7 6 0 0 1 14 0Z"/>
+                <path d="M31 30h11m-11 5h11m-11 5h6"/>
+              </g>
+            </svg>
+            <svg class="line out" aria-hidden="true"><use href="#external"/></svg>
+          </div>
+          <h3 data-en="GitHub profile">GitHub 个人资料</h3>
+          <code class="slug">CarterYin</code>
+          <p data-en="The README, banner artwork, and icons used on my GitHub profile.">GitHub 个人资料页的 README、横幅和图标。</p>
+          <div class="tags" lang="en"><span>Markdown</span><span>SVG</span></div>
         </a>
       </div>
     </section>
